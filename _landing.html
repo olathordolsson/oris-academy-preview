@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Oris Academy — Landing</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{ --wp--preset--font-family--meek-display:'Meek Display',Georgia,'Times New Roman',serif; --wp--preset--font-family--barlow:'Barlow',sans-serif; --font-heading:var(--wp--preset--font-family--meek-display); }
+  *{ box-sizing:border-box; } html,body{ margin:0; }
+  body{ background:var(--c-surface,#fefcf6); color:var(--c-text,#253150); font-family:'Barlow',sans-serif; }
+  img{ display:block; max-width:100%; }
+  .acad{ max-width:1440px; margin:0 auto; padding:0 16px; }
+
+  /* ---- Courses section (faithful to Figma) ---- */
+  .acad-courses{ padding-block:64px; display:flex; flex-direction:column; gap:64px; }
+  .acad-courses__intro{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; align-items:start; }
+  .acad-courses__eyebrow{ font-size:20px; letter-spacing:-.02em; }
+  .acad-courses__desc{ grid-column:2 / 4; display:flex; flex-direction:column; gap:32px; max-width:700px; }
+  .acad-courses__desc h2{ margin:0; font-family:var(--font-heading); font-weight:700; font-size:36px; line-height:1.1; letter-spacing:-.01em; }
+  .acad-courses__desc p{ margin:0; font-size:24px; line-height:1.4; letter-spacing:-.02em; }
+  .acad-btn{ align-self:flex-start; display:inline-flex; gap:6px; align-items:center; background:rgba(0,0,0,.06); border:0; border-radius:4px; padding:9px 12px; font:400 16px/1 'Barlow'; letter-spacing:-.02em; cursor:pointer; color:inherit; }
+  .acad-btn svg{ width:18px; height:18px; }
+  .acad-courses__filterrow{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; align-items:center; }
+  .acad-filterbtn{ grid-column:2; justify-self:start; border:1px solid rgba(0,0,0,.2); background:none; border-radius:4px; padding:8px 12px; display:inline-flex; gap:6px; align-items:center; font:400 16px/1 'Barlow'; letter-spacing:-.02em; cursor:pointer; color:inherit; }
+  .acad-filterbtn svg{ width:18px; height:18px; flex:none; }
+  .acad-viewall svg{ flex:none; }
+  .acad-courses__nav{ grid-column:4; display:flex; align-items:center; justify-content:space-between; }
+  .acad-iconbtn{ width:35px; height:35px; display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:4px; background:rgba(0,0,0,.12); cursor:pointer; color:inherit; }
+  .acad-iconbtn:disabled{ opacity:.4; }
+  .acad-iconbtn svg{ width:18px; height:18px; }
+  .acad-viewall{ display:inline-flex; gap:6px; align-items:center; font:400 16px/1 'Barlow'; letter-spacing:-.02em; }
+  .acad-cards{ display:grid; grid-template-columns:repeat(4,1fr); gap:0 9px; }
+  .acad-card{ position:relative; display:flex; flex-direction:column; gap:16px; }
+  .acad-card + .acad-card::before{ content:''; position:absolute; left:-5px; top:0; bottom:0; width:1px; background:var(--c-line,#c7c2b4); }
+  .acad-card__info{ display:flex; flex-direction:column; justify-content:space-between; gap:24px; min-height:146px; }
+  .acad-card__title{ font-size:20px; line-height:1.2; letter-spacing:-.02em; }
+  .acad-card__meta{ display:flex; align-items:flex-end; justify-content:space-between; gap:8px; }
+  .acad-chips{ display:flex; flex-direction:column; gap:4px; align-items:flex-start; }
+  .acad-chip{ background:var(--c-chip,rgba(0,0,0,.04)); border-radius:4px; padding:6px 8px; font-size:14px; letter-spacing:-.02em; }
+  .acad-card__date{ font-size:24px; letter-spacing:-.02em; white-space:nowrap; }
+  .acad-card__img{ aspect-ratio:339/242; border-radius:4px; overflow:hidden; background:#515151; }
+  .acad-card__img img{ width:100%; height:100%; object-fit:cover; }
+  /* dev reference: hover any block to see repo→Figma mapping */
+  [data-fig]{ position:relative; }
+  [data-fig]:hover{ outline:2px solid rgba(37,49,80,.55); outline-offset:-2px; }
+  [data-fig]:hover::after{ content:attr(data-fig); position:absolute; top:10px; left:10px; z-index:90; max-width:380px; white-space:pre-wrap; background:#171c26; color:#fff; padding:12px 14px; border-radius:6px; font:400 12px/1.55 'Barlow',sans-serif; letter-spacing:0; text-transform:none; box-shadow:0 12px 36px rgba(0,0,0,.34); pointer-events:none; }
+  .blk__tag{ display:none; } /* replaced by hover tooltips */
+
+  /* ---- Navbar ---- */
+  .acad-nav{ position:sticky; top:0; z-index:50; background:var(--c-surface,#fefcf6); border-bottom:1px solid rgba(0,0,0,.08); }
+  .acad-nav__inner{ max-width:1440px; margin:0 auto; padding:0 16px; height:63px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .acad-nav__logo{ color:inherit; text-decoration:none; font-size:20px; letter-spacing:.02em; }
+  .acad-nav__logo b{ font-weight:700; } .acad-nav__logo span{ font-weight:300; }
+  .acad-nav__links{ display:flex; gap:24px; align-items:center; }
+  .acad-nav__links a{ color:inherit; text-decoration:none; font-size:16px; letter-spacing:-.02em; }
+  .acad-nav__cta{ border:1px solid rgba(0,0,0,.2); border-radius:4px; padding:8px 14px; font:400 16px/1 'Barlow'; background:none; cursor:pointer; color:inherit; }
+  .acad-nav__logo-img{ height:28px; width:auto; display:block; }
+
+  /* ---- News ---- */
+  .acad-news{ border-top:1px solid rgba(0,0,0,.2); padding-block:64px; display:flex; flex-direction:column; gap:64px; }
+  .acad-news__intro{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; align-items:start; }
+  .acad-news__intro .eyebrow{ font-size:20px; letter-spacing:-.02em; }
+  .acad-news__intro .lead{ grid-column:2 / 4; margin:0; font-family:var(--font-heading); font-weight:700; font-size:36px; line-height:1.15; letter-spacing:-.01em; }
+  .acad-news__cards{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; align-items:start; }
+  .acad-newscard{ display:flex; flex-direction:column; gap:8px; }
+  .acad-newscard__img{ aspect-ratio:3/4; border-radius:4px; overflow:hidden; background:#515151; }
+  .acad-newscard__img img{ width:100%; height:100%; object-fit:cover; }
+  .acad-newscard__title{ font-size:20px; line-height:1.2; letter-spacing:-.02em; }
+  .acad-newscard__tags{ display:flex; gap:4px; }
+
+  /* ---- About (grey band + video module) ---- */
+  .acad-about{ background:var(--c-surface-2,#f6f3e8); padding-block:64px; display:flex; flex-direction:column; gap:64px; }
+  .acad-about__intro{ max-width:1440px; margin:0 auto; width:100%; padding:0 16px; display:grid; grid-template-columns:repeat(4,1fr); gap:8px; align-items:start; }
+  .acad-about__intro .eyebrow{ font-size:20px; letter-spacing:-.02em; }
+  .acad-about__desc{ grid-column:2 / 4; display:flex; flex-direction:column; gap:32px; }
+  .acad-about__desc h2{ margin:0; font-family:var(--font-heading); font-weight:700; font-size:36px; line-height:1.15; letter-spacing:-.01em; max-width:700px; }
+  .acad-about__media{ max-width:1440px; margin:0 auto; width:100%; padding:0 16px; display:flex; justify-content:flex-end; }
+  .acad-video{ position:relative; width:75%; aspect-ratio:1054/593; border-radius:4px; overflow:hidden; background:#515151; }
+  .acad-video img{ width:100%; height:100%; object-fit:cover; opacity:.6; }
+  .acad-video__play{ position:absolute; inset:0; margin:auto; width:76px; height:76px; }
+
+  /* ---- Image band ("Additional info") ---- */
+  .acad-band{ max-width:1440px; margin:0 auto; padding:64px 16px; }
+  .acad-band__inner{ position:relative; border-radius:4px; overflow:hidden; background:#515151; aspect-ratio:1408/639; display:flex; padding:16px; }
+  .acad-band__img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.85; }
+  .acad-band__text{ position:relative; z-index:1; align-self:flex-end; max-width:684px; color:#fff; display:flex; flex-direction:column; gap:32px; }
+  .acad-band__text h2{ margin:0; font-family:var(--font-heading); font-weight:700; font-size:48px; line-height:1.1; letter-spacing:-.02em; }
+  .acad-band__text p{ margin:0; font-size:24px; line-height:1.4; letter-spacing:-.02em; }
+
+  /* ---- Footer (Academy) ---- */
+  .acad-footer{ background:#171c26; color:#fff; }
+  .acad-footer a{ color:inherit; text-decoration:none; }
+  .acad-footer a:hover{ text-decoration:underline; }
+  .acad-footer__inner{ max-width:1440px; margin:0 auto; padding:64px 16px 16px; display:grid; grid-template-columns:repeat(4,1fr); gap:64px 8px; align-items:start; }
+  .acad-footer__col{ display:flex; flex-direction:column; gap:32px; }
+  .acad-footer__col--newsletter{ grid-column:1; }
+  .acad-footer__col--links{ grid-column:3; }
+  .acad-footer__col--social{ grid-column:4; }
+  .acad-footer__h{ margin:0; font-weight:600; font-size:20px; line-height:1.2; letter-spacing:-.02em; }
+  .acad-footer__text{ margin:0; font-size:16px; line-height:1.3; letter-spacing:-.02em; }
+  .acad-footer__list{ display:flex; flex-direction:column; gap:8px; list-style:none; padding:0; margin:0; font-size:16px; letter-spacing:-.02em; }
+  .acad-footer__field{ display:flex; align-items:center; gap:8px; border-top:1px solid rgba(255,255,255,.4); border-bottom:1px solid rgba(255,255,255,.4); padding:10px 0; }
+  .acad-footer__field input{ flex:1; background:none; border:0; color:#fff; font:400 14px/1.2 'Barlow'; letter-spacing:-.02em; outline:none; }
+  .acad-footer__field input::placeholder{ color:rgba(255,255,255,.85); }
+  .acad-footer__field button{ background:none; border:0; color:#fff; cursor:pointer; font-size:18px; line-height:1; }
+  .acad-footer__wordmark{ grid-column:1 / -1; text-transform:uppercase; white-space:nowrap; line-height:.82; letter-spacing:-.02em; overflow:hidden; font-size:clamp(2.75rem,15.5vw,13rem); }
+  .acad-footer__wordmark b{ font-weight:600; } .acad-footer__wordmark span{ font-weight:300; }
+  .acad-footer__legal{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(4,1fr); gap:8px; font-size:16px; letter-spacing:-.02em; }
+  .acad-footer__legal-links{ grid-column:1; display:flex; gap:40px; }
+  .acad-footer__copy{ grid-column:3; margin:0; }
+  .acad-footer__ext{ grid-column:4; margin:0; }
+</style>
+<link rel="stylesheet" href="_tokens.css">
+<link rel="stylesheet" href="_preview.css">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="acad-nav" data-fig="REPO → SiteHeader  (or new .acad-nav in _academy-blocks.scss)&#10;FIGMA → Navbar  ·  2001:3383&#10;&#10;Sticky bar: logo + links + search / CTA (63px tall).">
+  <div class="acad-nav__inner">
+    <a class="acad-nav__logo" href="_landing.html"><img class="acad-nav__logo-img" src="_assets/logo.svg" alt="Oris Academy" width="170" height="31"></a>
+    <div class="acad-nav__links">
+      <a href="_courses.html">Courses</a><a href="_news.html">News</a><a href="_about-academy.html">About</a><a href="_about-us.html">About us</a>
+      <button class="acad-nav__cta">Search</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<div class="Carousel--hero" data-fig="REPO → CarouselHero  (Carousel/_carousel.scss · Carousel.jsx · CarouselHero.jsx)&#10;FIGMA → Hero / Hero-carousel  ·  2001:3209&#10;&#10;Full-bleed image carousel with overlaid heading and a bottom-right control card (label, arrows, image thumbnails) — re-skinned from oris arrows+dots.">
+  <div class="Carousel Carousel--hero-controls" style="--oris-visible-items:1">
+    <ul class="Carousel__items">
+      <li><img src="_assets/hero.jpg" alt=""><h1>Anchored by knowledge, driven by passion. Digital and physical courses for everyone in dental health.</h1></li>
+      <li><img src="_assets/course4.jpg" alt=""><h1>Hands-on courses led by leading clinicians.</h1></li>
+      <li><img src="_assets/course3.jpg" alt=""><h1>A community of dental professionals.</h1></li>
+    </ul>
+    <div class="Carousel__controls Carousel__controls--hero">
+      <div class="Carousel__controls__top">
+        <span class="Carousel__controls__label">About Oris Academy</span>
+        <div class="Carousel__controls__arrows">
+          <button class="Carousel__controls__arrow" data-prev aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="Carousel__controls__arrow" data-next aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="Carousel__controls__thumbs">
+        <button class="Carousel__controls__thumb active"><img src="_assets/hero.jpg" alt=""></button>
+        <button class="Carousel__controls__thumb"><img src="_assets/course4.jpg" alt=""></button>
+        <button class="Carousel__controls__thumb"><img src="_assets/course3.jpg" alt=""></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="acad">
+  <span class="blk__tag">Courses — A→Z (real Figma images + layout)</span>
+  <!-- ===================== COURSES ===================== -->
+  <section class="acad-courses" data-fig="REPO → BlurbList + new Course card  (_academy-blocks.scss: .acad-listing / .acad-card)&#10;FIGMA → Courses ‘A to Z’  ·  2001:4104&#10;&#10;Intro + filter toolbar + 4-col cards with info ABOVE the image (title, chips, date) and column dividers. Differs from oris Blurb (image on top).">
+    <div class="acad-courses__intro">
+      <p class="acad-courses__eyebrow">Courses from A to Z</p>
+      <div class="acad-courses__desc">
+        <h2>What do you want to learn?</h2>
+        <p>We are pretty confident we have what you are looking for in our wide selection of courses. We are aware that succeeding in our industry does not only require dental expertise — this is why Oris Academy offers courses for the whole dental team and clinic, at all levels.</p>
+        <a class="acad-btn" href="_courses.html" style="text-decoration:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Our courses</a>
+      </div>
+    </div>
+
+    <div class="acad-courses__filterrow">
+      <button class="acad-filterbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M6 12h12M10 18h4"/></svg> Filter and sort</button>
+      <div class="acad-courses__nav">
+        <div style="display:flex; gap:4px;">
+          <button class="acad-iconbtn" disabled aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+          <button class="acad-iconbtn" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <a class="acad-viewall" href="_courses.html" style="text-decoration:none;color:inherit;">View all <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="acad-cards">
+      <article class="acad-card">
+        <div class="acad-card__info">
+          <p class="acad-card__title">Lær kirurgisk opdækning, Bræstrup</p>
+          <div class="acad-card__meta">
+            <div class="acad-chips"><span class="acad-chip">Dental technician</span><span class="acad-chip">Denmark</span></div>
+            <span class="acad-card__date">21.–24. okt</span>
+          </div>
+        </div>
+        <div class="acad-card__img"><img src="_assets/course1.jpg" alt=""></div>
+      </article>
+      <article class="acad-card">
+        <div class="acad-card__info">
+          <p class="acad-card__title">Minimal invasiv sinusløftteknikk – nye tilnærminger</p>
+          <div class="acad-card__meta">
+            <div class="acad-chips"><span class="acad-chip">Dental technician</span><span class="acad-chip">Denmark</span></div>
+            <span class="acad-card__date">16. aug</span>
+          </div>
+        </div>
+        <div class="acad-card__img"><img src="_assets/course2.jpg" alt=""></div>
+      </article>
+      <article class="acad-card">
+        <div class="acad-card__info">
+          <p class="acad-card__title">Tandfaglig event – Klinik for Kæbekirurgi</p>
+          <div class="acad-card__meta">
+            <div class="acad-chips"><span class="acad-chip">Dental technician</span><span class="acad-chip">Denmark</span></div>
+            <span class="acad-card__date">6. aug</span>
+          </div>
+        </div>
+        <div class="acad-card__img"><img src="_assets/course3.jpg" alt=""></div>
+      </article>
+      <article class="acad-card">
+        <div class="acad-card__info">
+          <p class="acad-card__title">Käkkirurgi för tandsköterskor</p>
+          <div class="acad-card__meta">
+            <div class="acad-chips"><span class="acad-chip">Dental technician</span><span class="acad-chip">Denmark</span></div>
+            <span class="acad-card__date">24. jun</span>
+          </div>
+        </div>
+        <div class="acad-card__img"><img src="_assets/course4.jpg" alt=""></div>
+      </article>
+    </div>
+  </section>
+</div>
+
+<div class="acad">
+  <span class="blk__tag">News — image-top cards + tags</span>
+  <section class="acad-news" data-fig="REPO → BlurbList + new News card  (_academy-blocks.scss: .acad-newscard)&#10;FIGMA → News  ·  2001:4119&#10;&#10;Intro + filter + 4-col cards with image on top, title and a tag chip.">
+    <div class="acad-news__intro">
+      <p class="eyebrow">News</p>
+      <p class="lead">We believe that a good sharing culture contributes to a safe, transparent and efficient future in dental health. Get to know us through our news updates.</p>
+    </div>
+    <div class="acad-courses__filterrow">
+      <button class="acad-filterbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M6 12h12M10 18h4"/></svg> Filter and sort</button>
+      <div class="acad-courses__nav">
+        <div style="display:flex; gap:4px;">
+          <button class="acad-iconbtn" disabled aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+          <button class="acad-iconbtn" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <span class="acad-viewall">View all <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </div>
+    <div class="acad-news__cards">
+      <article class="acad-newscard"><div class="acad-newscard__img"><img src="_assets/news1.jpg" alt=""></div><p class="acad-newscard__title">Hils på vinnerne av vår stand-konkurranse på Midt-Norgemøtet</p><div class="acad-newscard__tags"><span class="acad-chip">Tag</span></div></article>
+      <article class="acad-newscard"><div class="acad-newscard__img"><img src="_assets/news2.jpg" alt=""></div><p class="acad-newscard__title">Vi startet 2024 med 50 kurs. Mange er gjennomført, og vi fyller fortløpende på med nye kurs.</p><div class="acad-newscard__tags"><span class="acad-chip">Tag</span></div></article>
+      <article class="acad-newscard"><div class="acad-newscard__img"><img src="_assets/news3.jpg" alt=""></div><p class="acad-newscard__title">Hils på vinnerne av vår stand-konkurranse på Nordental</p><div class="acad-newscard__tags"><span class="acad-chip">Tag</span></div></article>
+      <article class="acad-newscard"><div class="acad-newscard__img"><img src="_assets/news4.jpg" alt=""></div><p class="acad-newscard__title">Faglig påfyll og nettverk på Vestlandsmøtet</p><div class="acad-newscard__tags"><span class="acad-chip">Tag</span></div></article>
+    </div>
+  </section>
+</div>
+
+<span class="blk__tag" style="display:block;">About — intro + video module</span>
+<section class="acad-about" data-fig="REPO → new About block + Vimeo  (_academy-blocks.scss: .acad-about / .acad-video)&#10;FIGMA → About Oris Academy  ·  2001:4127&#10;&#10;Grey band: intro text + a wide video module with play button.">
+  <div class="acad-about__intro">
+    <p class="eyebrow">About Oris Academy</p>
+    <div class="acad-about__desc">
+      <h2>By dentists, for dentists. Oris Academy is the academic heart of Oris Dental, built to raise the standard across the entire dental team.</h2>
+      <button class="acad-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Our story</button>
+    </div>
+  </div>
+  <div class="acad-about__media">
+    <div class="acad-video">
+      <img src="_assets/about.jpg" alt="">
+      <span class="acad-video__play"><svg viewBox="0 0 76 76" fill="none"><circle cx="38" cy="38" r="37" stroke="#fff" stroke-width="2"/><path d="M31 27l21 11-21 11z" fill="#fff"/></svg></span>
+    </div>
+  </div>
+</section>
+
+<span class="blk__tag">Image band — "Additional info"</span>
+<!-- ===================== IMAGE BAND ===================== -->
+<section class="acad-band" data-fig="REPO → Cover (re-skinned) / new Image band  (_academy-blocks.scss: .acad-band)&#10;FIGMA → Additional info  ·  2001:4131&#10;&#10;Wide rounded image with white title + body overlaid bottom-left.">
+  <div class="acad-band__inner">
+    <img class="acad-band__img" src="_assets/band.jpg" alt="">
+    <div class="acad-band__text">
+      <h2>Professional debates and case presentations</h2>
+      <p>Complete consensus is not a matter of course from day one when best practice is to be established through professional innovation.</p>
+    </div>
+  </div>
+</section>
+
+<span class="blk__tag">Footer</span>
+<!-- ===================== FOOTER ===================== -->
+<footer class="acad-footer" data-fig="REPO → SiteFooter (wordmark re-skin) / new .acad-footer  (_academy-blocks.scss)&#10;FIGMA → Footer  ·  2001:3506&#10;&#10;4 columns (Newsletter + email field / Oris Academy links / Social), full-width wordmark, legal row. Bg #171c26.">
+  <div class="acad-footer__inner">
+    <div class="acad-footer__col acad-footer__col--newsletter">
+      <p class="acad-footer__h">Newsletter</p>
+      <p class="acad-footer__text">Aenean lacinia bibendum nulla sed consectetur. Maecenas faucibus mollis interdum.</p>
+      <form class="acad-footer__field" onsubmit="return false">
+        <input type="email" placeholder="Email address" aria-label="Email address">
+        <button type="submit" aria-label="Subscribe">→</button>
+      </form>
+    </div>
+    <nav class="acad-footer__col acad-footer__col--links">
+      <p class="acad-footer__h">Oris Academy</p>
+      <ul class="acad-footer__list">
+        <li><a href="_about-academy.html">About</a></li><li><a href="_about-us.html">About us</a></li><li><a href="#">Referrals</a></li><li><a href="_courses.html">Courses</a></li><li><a href="_news.html">News</a></li>
+      </ul>
+    </nav>
+    <nav class="acad-footer__col acad-footer__col--social">
+      <p class="acad-footer__h">Social</p>
+      <ul class="acad-footer__list">
+        <li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li>
+      </ul>
+    </nav>
+    <div class="acad-footer__wordmark" aria-hidden="true"><b>Oris</b> <span>Academy</span></div>
+    <div class="acad-footer__legal">
+      <div class="acad-footer__legal-links"><a href="#">Privacy policy</a><a href="#">Cookie policy</a></div>
+      <p class="acad-footer__copy">©2026 Oris Academy</p>
+      <p class="acad-footer__ext"><a href="#">Orisdental.no ↗</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // light vanilla carousel — click thumbnails / arrows, auto-advance
+  document.querySelectorAll('.Carousel--hero').forEach((hero) => {
+    const track = hero.querySelector('.Carousel__items');
+    const slides = Array.from(track.children);
+    const thumbs = Array.from(hero.querySelectorAll('.Carousel__controls__thumb'));
+    const prev = hero.querySelector('[data-prev]');
+    const next = hero.querySelector('[data-next]');
+    let cur = 0;
+    const go = (i) => {
+      cur = (i + slides.length) % slides.length;
+      track.scrollTo({ left: slides[cur].offsetLeft, behavior: 'smooth' });
+      thumbs.forEach((t, j) => t.classList.toggle('active', j === cur));
+      if (prev) prev.disabled = cur === 0;
+      if (next) next.disabled = cur === slides.length - 1;
+    };
+    thumbs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+    if (prev) prev.addEventListener('click', () => go(cur - 1));
+    if (next) next.addEventListener('click', () => go(cur + 1));
+    let timer = setInterval(() => go(cur + 1), 6000);
+    hero.addEventListener('pointerenter', () => clearInterval(timer));
+  });
+</script>
+<script src="_fig.js"></script>
+</body>
+</html>

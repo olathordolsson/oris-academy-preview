@@ -1,0 +1,829 @@
+/* Use this for multi-row line clamps 
+  $lines > 1 requires -webkit-line-clamp support
+  https://caniuse.com/css-line-clamp
+*/
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.wp-admin {
+  --akka-full-width: 100%;
+}
+
+@keyframes pulsate {
+  0% {
+    transform: scale(0.1, 0.1);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1, 1);
+    opacity: 0;
+  }
+}
+.visually-hidden {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 0.0625rem;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 0.0625rem;
+}
+
+.acad {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.acad-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #fefcf6;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.acad-nav__inner {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  height: 3.9375rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.acad-nav__logo {
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: inherit;
+  text-decoration: none;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+.acad-nav__logo b {
+  font-weight: 700;
+}
+.acad-nav__logo span {
+  font-weight: 300;
+}
+.acad-nav__links {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+.acad-nav__links a {
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: inherit;
+  text-decoration: none;
+}
+.acad-nav__cta {
+  appearance: none;
+  background: none;
+  border-radius: 0;
+  border-style: none;
+  cursor: pointer;
+  padding: 0;
+  text-align: inherit;
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border: 2px solid #c7c2b4;
+  border-radius: 0.25rem;
+  padding: 0.5rem 0.875rem;
+  cursor: pointer;
+}
+.acad-nav__logo-img {
+  height: 1.75rem;
+  width: auto;
+  display: block;
+}
+
+.acad-btn {
+  appearance: none;
+  background: none;
+  border-radius: 0;
+  border-style: none;
+  cursor: pointer;
+  padding: 0;
+  text-align: inherit;
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  border: 2px solid #c7c2b4;
+  border-radius: 0.25rem;
+  padding: 0.5625rem 1rem;
+  cursor: pointer;
+  color: inherit;
+}
+.acad-btn svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+}
+.acad-btn--solid {
+  background-color: #010101;
+  color: #ffffff;
+  border-color: #010101;
+}
+
+.acad-section {
+  padding-block: var(--oris-gap-l, 5rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--oris-gap-l, 5rem);
+}
+
+.acad-intro {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--oris-spacing, 2rem);
+  align-items: start;
+}
+.acad-intro__eyebrow {
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+@media screen and (max-width: 45rem) {
+  .acad-intro__eyebrow {
+    font-size: 1rem;
+  }
+}
+.acad-intro__eyebrow {
+  grid-column: 1/4;
+}
+.acad-intro__body {
+  grid-column: 4/10;
+  display: flex;
+  flex-direction: column;
+  gap: var(--oris-spacing, 2rem);
+  max-width: 43.75rem;
+}
+.acad-intro__body h2 {
+  font-family: var(--wp--preset--font-family--meek-display);
+  font-size: 2rem;
+  line-height: 1.1;
+  font-weight: 700;
+  text-wrap: balance;
+}
+@media screen and (max-width: 45rem) {
+  .acad-intro__body h2 {
+    font-family: var(--wp--preset--font-family--meek-display);
+    font-size: 1.5rem;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+}
+.acad-intro__body h2 {
+  margin: 0;
+}
+.acad-intro__body p {
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+@media screen and (max-width: 45rem) {
+  .acad-intro__body p {
+    font-size: 1rem;
+  }
+}
+.acad-intro__body p {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.acad-filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oris-spacing, 2rem);
+}
+.acad-filter__top {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--oris-spacing, 2rem);
+  align-items: center;
+}
+.acad-filter__nav {
+  grid-column: 10/-1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.acad-iconbtn {
+  appearance: none;
+  background: none;
+  border-radius: 0;
+  border-style: none;
+  cursor: pointer;
+  padding: 0;
+  text-align: inherit;
+  width: 2.1875rem;
+  height: 2.1875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.25rem;
+  background-color: rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  color: inherit;
+}
+.acad-iconbtn:disabled {
+  opacity: 0.4;
+}
+.acad-iconbtn svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.acad-viewall {
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+}
+.acad-viewall svg {
+  flex: none;
+}
+
+.acad-facets {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--oris-spacing, 2rem);
+  row-gap: var(--oris-spacing, 2rem);
+}
+
+.acad-facet {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.acad-facet--relevant {
+  grid-column: 4/10;
+}
+.acad-facet--location {
+  grid-column: 10/-1;
+}
+.acad-facet__label {
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.acad-facet__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.acad-chipbtn {
+  appearance: none;
+  background: none;
+  border-radius: 0;
+  border-style: none;
+  cursor: pointer;
+  padding: 0;
+  text-align: inherit;
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  border: 2px solid #c7c2b4;
+  border-radius: 0.25rem;
+  padding: 0.5rem 0.5rem;
+  cursor: pointer;
+  color: inherit;
+}
+.acad-chipbtn--active {
+  background-color: #010101;
+  color: #ffffff;
+  border-color: #010101;
+}
+
+.acad-listing {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 0.5625rem;
+  row-gap: var(--oris-gap-l, 5rem);
+}
+
+.acad-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-left: 0.5625rem;
+  border-left: 1px solid #c7c2b4;
+}
+.acad-card:nth-child(4n+1) {
+  border-left: 0;
+  padding-left: 0;
+}
+.acad-card__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 9.125rem;
+}
+.acad-card__title {
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+@media screen and (max-width: 45rem) {
+  .acad-card__title {
+    font-size: 1rem;
+  }
+}
+.acad-card__title {
+  line-height: 1.2;
+}
+.acad-card__meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.acad-card__date {
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.acad-card__img {
+  aspect-ratio: 339/242;
+  border-radius: 0.25rem;
+  overflow: hidden;
+  background-color: #787262;
+}
+.acad-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.acad-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: flex-start;
+}
+
+.acad-chip {
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  background-color: rgba(0, 0, 0, 0.04);
+  border-radius: 0.25rem;
+  padding: 0.375rem 0.5rem;
+}
+
+.acad-news__cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 0.5rem;
+  align-items: start;
+}
+
+.acad-newscard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.acad-newscard__img {
+  aspect-ratio: 3/4;
+  border-radius: 0.25rem;
+  overflow: hidden;
+  background-color: #787262;
+}
+.acad-newscard__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.acad-newscard__title {
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+@media screen and (max-width: 45rem) {
+  .acad-newscard__title {
+    font-size: 1rem;
+  }
+}
+.acad-newscard__title {
+  line-height: 1.2;
+}
+.acad-newscard__tags {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.acad-feature {
+  border-radius: 0.25rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 25.25rem;
+}
+.acad-feature h3 {
+  font-family: var(--wp--preset--font-family--meek-display);
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+@media screen and (max-width: 45rem) {
+  .acad-feature h3 {
+    font-family: var(--wp--preset--font-family--meek-display);
+    font-size: 1.25rem;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+}
+.acad-feature h3 {
+  font-size: 1.75rem;
+  margin: 0;
+}
+.acad-feature p {
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+  margin: 0;
+}
+.acad-feature--accent {
+  background-color: #d46c26;
+  color: #ffffff;
+}
+.acad-feature--accent .eyebrow {
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  opacity: 0.85;
+}
+.acad-feature--people {
+  grid-column: span 2;
+  background-color: #697187;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+.acad-feature--people img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+.acad-feature--people .acad-feature__text {
+  position: relative;
+  z-index: 10;
+  padding: 1.5rem;
+  align-self: flex-end;
+  max-width: 60%;
+}
+
+.acad-band {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: var(--oris-gap-l, 5rem) 1rem;
+}
+.acad-band__inner {
+  position: relative;
+  border-radius: 0.25rem;
+  overflow: hidden;
+  background-color: #787262;
+  aspect-ratio: 1408/639;
+  display: flex;
+  padding: 1rem;
+}
+.acad-band__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+.acad-band__text {
+  position: relative;
+  z-index: 10;
+  align-self: flex-end;
+  max-width: 42.75rem;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: var(--oris-spacing, 2rem);
+}
+.acad-band__text h2 {
+  font-family: var(--wp--preset--font-family--meek-display);
+  font-size: 3rem;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+@media screen and (max-width: 45rem) {
+  .acad-band__text h2 {
+    font-family: var(--wp--preset--font-family--meek-display);
+    font-size: 2rem;
+    line-height: 1.1;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+}
+.acad-band__text h2 {
+  margin: 0;
+}
+.acad-band__text p {
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+@media screen and (max-width: 45rem) {
+  .acad-band__text p {
+    font-size: 1rem;
+  }
+}
+.acad-band__text p {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.acad-about {
+  background-color: #f6f3e8;
+  padding-block: var(--oris-gap-l, 5rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--oris-gap-l, 5rem);
+}
+.acad-about__media {
+  max-width: 1440px;
+  margin-inline: auto;
+  width: 100%;
+  padding-inline: 1rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.acad-video {
+  position: relative;
+  width: 75%;
+  aspect-ratio: 1054/593;
+  border-radius: 0.25rem;
+  overflow: hidden;
+  background-color: #787262;
+}
+.acad-video img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+}
+.acad-video__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 4.75rem;
+  height: 4.75rem;
+}
+
+.acad-accent-band {
+  background-color: #fbe4ab;
+  padding-block: var(--oris-gap-l, 5rem);
+}
+.acad-accent-band__inner {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--oris-spacing, 2rem);
+  align-items: start;
+}
+.acad-accent-band__eyebrow {
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+@media screen and (max-width: 45rem) {
+  .acad-accent-band__eyebrow {
+    font-size: 1rem;
+  }
+}
+.acad-accent-band__eyebrow {
+  grid-column: 1/4;
+}
+.acad-accent-band__body {
+  grid-column: 4/10;
+  display: flex;
+  flex-direction: column;
+  gap: var(--oris-spacing, 2rem);
+}
+.acad-accent-band__body h2 {
+  font-family: var(--wp--preset--font-family--meek-display);
+  font-size: 2rem;
+  line-height: 1.1;
+  font-weight: 700;
+  text-wrap: balance;
+}
+@media screen and (max-width: 45rem) {
+  .acad-accent-band__body h2 {
+    font-family: var(--wp--preset--font-family--meek-display);
+    font-size: 1.5rem;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+}
+.acad-accent-band__body h2 {
+  margin: 0;
+  max-width: 43.75rem;
+}
+
+.acad-footer {
+  background-color: #171c26;
+  color: #ffffff;
+}
+.acad-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+.acad-footer a:hover {
+  text-decoration: underline;
+}
+.acad-footer__inner {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: var(--oris-gap-l, 5rem) 1rem 1rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--oris-gap-l, 5rem) 0.5rem;
+  align-items: start;
+}
+.acad-footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oris-spacing, 2rem);
+}
+.acad-footer__col--newsletter {
+  grid-column: 1;
+}
+.acad-footer__col--links {
+  grid-column: 3;
+}
+.acad-footer__col--social {
+  grid-column: 4;
+}
+.acad-footer__h {
+  margin: 0;
+  font-family: var(--wp--preset--font-family--barlow);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.acad-footer__text {
+  margin: 0;
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.acad-footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.acad-footer__field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 0.625rem 0;
+}
+.acad-footer__field input {
+  flex: 1;
+  background: none;
+  border: 0;
+  color: #ffffff;
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  outline: none;
+}
+.acad-footer__field input::placeholder {
+  color: rgba(255, 255, 255, 0.85);
+}
+.acad-footer__field button {
+  appearance: none;
+  background: none;
+  border-radius: 0;
+  border-style: none;
+  cursor: pointer;
+  padding: 0;
+  text-align: inherit;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 1.125rem;
+}
+.acad-footer__wordmark {
+  grid-column: 1/-1;
+  font-family: var(--wp--preset--font-family--barlow);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  font-size: clamp(2.75rem, 15.5vw, 13rem);
+}
+.acad-footer__wordmark b {
+  font-weight: 600;
+}
+.acad-footer__wordmark span {
+  font-weight: 300;
+}
+.acad-footer__legal {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  font-family: var(--wp--preset--font-family--barlow);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.acad-footer__legal-links {
+  grid-column: 1;
+  display: flex;
+  gap: 2.5rem;
+}
+.acad-footer__copy {
+  grid-column: 3;
+  margin: 0;
+}
+.acad-footer__ext {
+  grid-column: 4;
+  margin: 0;
+}
